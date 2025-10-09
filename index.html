@@ -482,6 +482,15 @@
             border-left: 4px solid #4CAF50;
         }
 
+        .error-message {
+            background: rgba(255, 107, 107, 0.3);
+            border-left: 4px solid #ff6b6b;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            color: #ffcccc;
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(-20px); }
             to { opacity: 1; transform: translateY(0); }
@@ -546,12 +555,14 @@
             </div>
 
             <div id="loginForm" class="auth-form active">
+                <div id="loginError" class="error-message" style="display:none;"></div>
                 <input type="email" id="loginEmail" placeholder="Email">
                 <input type="password" id="loginPassword" placeholder="Contraseña">
                 <button onclick="login()" style="width: 100%;">Entrar</button>
             </div>
 
             <div id="registerForm" class="auth-form">
+                <div id="registerError" class="error-message" style="display:none;"></div>
                 <input type="email" id="registerEmail" placeholder="Email">
                 <input type="password" id="registerPassword" placeholder="Contraseña (mínimo 6)">
                 <input type="text" id="registerDisplayName" placeholder="Tu nombre">
@@ -598,9 +609,9 @@
         <div id="magic" class="content-section active">
             <div class="card">
                 <h2 style="text-align: center; margin-bottom: 15px;">✨ Mensajes para tu pareja</h2>
-                <button class="magic-button" onclick="showMagicMessage()">💕<br>Presiónαme</button>
+                <button class="magic-button" onclick="showMagicMessage()">💕<br>Presióname</button>
                 <div id="magicDisplay" class="message-display">
-                    Presiona el botón mágico... 💫
+                    Presiona el botón mágico... 👫
                 </div>
             </div>
 
@@ -662,7 +673,7 @@
 
     <div id="photoModal" class="modal" onclick="closeModal()">
         <div class="modal-content" onclick="event.stopPropagation()">
-            <button onclick="closeModal()" class="delete-btn">❌ Cerrar</button>
+            <button onclick="closeModal()" class="delete-btn">✕ Cerrar</button>
             <div id="modalContent"></div>
         </div>
     </div>
@@ -681,15 +692,16 @@
         let editingMessageId = null;
 
         const emojis = {
-            'Amor': ['❤️', '💕', '💖', '💗', '💓', '💞', '💘', '💝'],
-            'Felices': ['😊', '😄', '😁', '😃', '🤗', '🥳', '🎉', '✨'],
-            'Romántico': ['🌹', '🌺', '💐', '🎁', '🍰', '🥂', '🔥'],
+            'Amor': ['❤️', '💕', '💖', '💗', '💘', '💝', '💋', '💞'],
+            'Felices': ['😊', '😄', '😍', '😃', '🤗', '🥳', '🎉', '✨'],
+            'Romántico': ['🌹', '🌺', '🎀', '🎁', '🰀', '🥂', '🔥'],
             'Lindos': ['🐰', '🐻', '🐱', '🦄', '🦋', '🌈', '🌙', '⭐']
         };
 
         function switchAuthTab(tab) {
             document.querySelectorAll('.tab-switch button').forEach(btn => btn.classList.remove('active'));
             document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+            document.querySelectorAll('.error-message').forEach(msg => msg.style.display = 'none');
             
             if (tab === 'login') {
                 document.querySelector('.tab-switch button:first-child').classList.add('active');
@@ -700,112 +712,120 @@
             }
         }
 
+        function showError(formId, message) {
+            const errorDiv = document.getElementById(formId + 'Error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
         async function register() {
             const email = document.getElementById('registerEmail').value.trim();
             const password = document.getElementById('registerPassword').value;
             const displayName = document.getElementById('registerDisplayName').value.trim();
 
+            document.getElementById('registerError').style.display = 'none';
+
             if (!email || !password || !displayName) {
-                alert('Completa todos los campos');
+                showError('register', 'Completa todos los campos');
                 return;
             }
 
             if (password.length < 6) {
-                alert('La contraseña debe tener al menos 6 caracteres');
+                showError('register', 'La contraseña debe tener al menos 6 caracteres');
                 return;
             }
 
-            const { data, error } = await supabase.auth.signUp({
+            const { data: authData, error: authError } = await supabase.auth.signUp({
                 email: email,
-                password: password,
-                options: {
-                    data: { display_name: displayName }
-                }
+                password: password
             });
 
-            if (error) {
-                alert('Error al registrarse: ' + error.message);
-            } else {
-                // Crear perfil de usuario
-                await supabase.from('user_profiles').insert([{
-                    email: email,
-                    display_name: displayName
-                }]);
-                
-                alert('¡Cuenta creada! Ya puedes iniciar sesión 💕');
-                switchAuthTab('login');
+            if (authError) {
+                showError('register', 'Error al registrarse: ' + authError.message);
+                return;
             }
+
+            // Crear perfil de usuario
+            const { error: profileError } = await supabase.from('user_profiles').insert([{
+                email: email,
+                display_name: displayName,
+                partner_email: null
+            }]);
+
+            if (profileError) {
+                showError('register', 'Error al crear perfil: ' + profileError.message);
+                return;
+            }
+
+            alert('¡Cuenta creada! Ya puedes iniciar sesión 💕');
+            switchAuthTab('login');
+            
+            // Limpiar campos
+            document.getElementById('registerEmail').value = '';
+            document.getElementById('registerPassword').value = '';
+            document.getElementById('registerDisplayName').value = '';
         }
 
         async function login() {
-    const email = document.getElementById('loginEmail').value.trim();
-    const password = document.getElementById('loginPassword').value;
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
 
-    if (!email || !password) {
-        alert('Completa todos los campos');
-        return;
-    }
+            document.getElementById('loginError').style.display = 'none';
 
-    console.log('Intentando login con:', email); // DEBUG
+            if (!email || !password) {
+                showError('login', 'Completa todos los campos');
+                return;
+            }
 
-    const { data, error } = await supabase.auth.signInWithPassword({
-        email: email,
-        password: password
-    });
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
 
-    if (error) {
-        console.error('Error de autenticación:', error); // DEBUG
-        alert('Error al iniciar sesión: ' + error.message);
-        return;
-    }
-
-    console.log('Autenticación exitosa, buscando perfil...'); // DEBUG
-    
-    currentUser = data.user.id;
-    currentUserEmail = email;
-    
-    // Obtener perfil
-    const { data: profile, error: profileError } = await supabase
-        .from('user_profiles')
-        .select('*')
-        .eq('email', email)
-        .single();
-    
-    console.log('Perfil obtenido:', profile); // DEBUG
-    console.log('Error de perfil:', profileError); // DEBUG
-    
-    if (!profile) {
-        alert('No se encontró tu perfil. Verifica que te hayas registrado correctamente.');
-        console.error('Perfil no existe para:', email);
-        return;
-    }
-    
-    currentDisplayName = profile.display_name;
-    partnerEmail = profile.partner_email;
-    
-    document.getElementById('currentUser').textContent = currentDisplayName;
-    document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('mainApp').classList.add('active');
-    
-    if (partnerEmail) {
-        // Obtener nombre de pareja
-        const { data: partnerProfile } = await supabase
-            .from('user_profiles')
-            .select('display_name')
-            .eq('email', partnerEmail)
-            .single();
-        
-        if (partnerProfile) {
-            document.getElementById('partnerName').textContent = partnerProfile.display_name;
-            document.getElementById('partnerInfo').style.display = 'block';
+            if (error) {
+                showError('login', 'Error al iniciar sesión: ' + error.message);
+                return;
+            }
+            
+            currentUser = data.user.id;
+            currentUserEmail = email;
+            
+            // Obtener perfil
+            const { data: profile, error: profileError } = await supabase
+                .from('user_profiles')
+                .select('*')
+                .eq('email', email)
+                .single();
+            
+            if (profileError || !profile) {
+                showError('login', 'No se encontró tu perfil. Contacta al soporte.');
+                return;
+            }
+            
+            currentDisplayName = profile.display_name;
+            partnerEmail = profile.partner_email;
+            
+            document.getElementById('currentUser').textContent = currentDisplayName;
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('mainApp').classList.add('active');
+            
+            if (partnerEmail) {
+                const { data: partnerProfile } = await supabase
+                    .from('user_profiles')
+                    .select('display_name')
+                    .eq('email', partnerEmail)
+                    .single();
+                
+               if (partnerProfile) {
+                    document.getElementById('partnerName').textContent = partnerProfile.display_name;
+                    document.getElementById('partnerInfo').style.display = 'block';
+                }
+            } else {
+                document.getElementById('partnerSetup').style.display = 'block';
+            }
+            
+            loadAllData();
         }
-    } else {
-        document.getElementById('partnerSetup').style.display = 'block';
-    }
-    
-    loadAllData();
-    console.log('Login completado exitosamente'); // DEBUG
-}
 
         async function connectPartner() {
             const email = document.getElementById('partnerEmail').value.trim();
@@ -816,11 +836,10 @@
             }
             
             if (email === currentUserEmail) {
-                alert('No puedes conectarte contigo mismo 😅');
+                alert('No puedes conectarte contigo mismo');
                 return;
             }
 
-            // Verificar que el usuario existe
             const { data: partnerExists } = await supabase
                 .from('user_profiles')
                 .select('*')
@@ -832,7 +851,6 @@
                 return;
             }
 
-            // Conectar ambos perfiles
             await supabase.from('user_profiles')
                 .update({ partner_email: email })
                 .eq('email', currentUserEmail);
