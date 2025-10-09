@@ -28,14 +28,14 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 20px;
+            padding: 15px;
         }
 
         .login-box {
             background: rgba(255,255,255,0.15);
             backdrop-filter: blur(10px);
             border-radius: 20px;
-            padding: 40px;
+            padding: 30px 20px;
             max-width: 400px;
             width: 100%;
             box-shadow: 0 8px 32px rgba(0,0,0,0.2);
@@ -45,25 +45,26 @@
 
         .login-box h1 {
             text-align: center;
-            margin-bottom: 30px;
-            font-size: 2.5em;
+            margin-bottom: 20px;
+            font-size: 2em;
         }
 
         .tab-switch {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             margin-bottom: 20px;
         }
 
         .tab-switch button {
             flex: 1;
-            padding: 10px;
+            padding: 12px 10px;
             background: rgba(255,255,255,0.1);
             border: 2px solid rgba(255,255,255,0.3);
             color: white;
             border-radius: 10px;
             cursor: pointer;
             transition: all 0.3s ease;
+            font-size: 0.9em;
         }
 
         .tab-switch button.active {
@@ -82,7 +83,7 @@
         .container {
             max-width: 1100px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 15px;
             display: none;
         }
 
@@ -92,61 +93,82 @@
 
         header {
             text-align: center;
-            padding: 30px 0;
+            padding: 20px 0;
             animation: fadeIn 1s ease;
             position: relative;
         }
 
         h1 {
-            font-size: 3em;
+            font-size: clamp(1.8em, 5vw, 3em);
             margin-bottom: 10px;
             text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
         }
 
         .subtitle {
-            font-size: 1.2em;
+            font-size: clamp(1em, 3vw, 1.2em);
             opacity: 0.9;
         }
 
         .user-info {
-            position: absolute;
-            top: 10px;
-            right: 10px;
             background: rgba(255,255,255,0.2);
-            padding: 10px 20px;
-            border-radius: 20px;
+            padding: 10px 15px;
+            border-radius: 15px;
             font-size: 0.9em;
+            margin-top: 10px;
+            display: inline-block;
         }
 
         .logout-btn {
             background: rgba(255,255,255,0.3);
             border: none;
             color: white;
-            padding: 8px 15px;
-            border-radius: 15px;
+            padding: 6px 12px;
+            border-radius: 12px;
             cursor: pointer;
-            margin-left: 10px;
-            font-size: 0.9em;
+            margin-left: 8px;
+            font-size: 0.85em;
+        }
+
+        .night-mode-toggle {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            color: white;
+            font-size: 1.3em;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .tabs {
             display: flex;
             justify-content: center;
-            gap: 10px;
-            margin: 30px 0;
+            gap: 8px;
+            margin: 20px 0;
             flex-wrap: wrap;
+            padding: 0 10px;
         }
 
         .tab-btn {
             background: rgba(255,255,255,0.2);
             border: 2px solid rgba(255,255,255,0.3);
             color: white;
-            padding: 12px 20px;
-            border-radius: 25px;
+            padding: 10px 15px;
+            border-radius: 20px;
             cursor: pointer;
-            font-size: 0.95em;
+            font-size: 0.85em;
             transition: all 0.3s ease;
             backdrop-filter: blur(10px);
+            white-space: nowrap;
         }
 
         .tab-btn:hover {
@@ -173,22 +195,22 @@
             background: rgba(255,255,255,0.15);
             backdrop-filter: blur(10px);
             border-radius: 20px;
-            padding: 30px;
-            margin: 20px 0;
+            padding: 20px;
+            margin: 15px 0;
             box-shadow: 0 8px 32px rgba(0,0,0,0.2);
             border: 1px solid rgba(255,255,255,0.2);
         }
 
         .magic-button {
-            width: 200px;
-            height: 200px;
+            width: clamp(150px, 40vw, 200px);
+            height: clamp(150px, 40vw, 200px);
             border-radius: 50%;
             background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             border: none;
             color: white;
-            font-size: 1.5em;
+            font-size: clamp(1.2em, 4vw, 1.5em);
             cursor: pointer;
-            margin: 30px auto;
+            margin: 20px auto;
             display: block;
             box-shadow: 0 10px 40px rgba(245, 87, 108, 0.5);
             transition: all 0.3s ease;
@@ -196,48 +218,35 @@
 
         .magic-button:hover {
             transform: scale(1.05);
-            box-shadow: 0 15px 50px rgba(245, 87, 108, 0.7);
+        }
+
+        .magic-button:active {
+            transform: scale(0.95);
         }
 
         .message-display {
             background: rgba(255,255,255,0.2);
-            padding: 25px;
+            padding: 20px;
             border-radius: 15px;
-            margin: 20px 0;
-            min-height: 100px;
+            margin: 15px 0;
+            min-height: 80px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.3em;
+            font-size: clamp(1em, 3vw, 1.3em);
             text-align: center;
             line-height: 1.6;
         }
 
-        .night-mode-toggle {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: rgba(255,255,255,0.2);
-            border: 2px solid rgba(255,255,255,0.3);
-            border-radius: 30px;
-            padding: 10px 20px;
-            cursor: pointer;
-            color: white;
-            font-size: 1.1em;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-        }
-
         input, textarea, select {
             width: 100%;
-            padding: 15px;
+            padding: 12px;
             border-radius: 10px;
             border: 2px solid rgba(255,255,255,0.3);
             background: rgba(255,255,255,0.1);
             color: white;
             font-size: 1em;
-            margin: 10px 0;
+            margin: 8px 0;
             font-family: inherit;
         }
 
@@ -249,12 +258,12 @@
             background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             border: none;
             color: white;
-            padding: 15px 30px;
-            border-radius: 25px;
+            padding: 12px 24px;
+            border-radius: 20px;
             cursor: pointer;
             font-size: 1em;
             transition: all 0.3s ease;
-            margin: 10px 5px;
+            margin: 8px 5px;
         }
 
         button:hover {
@@ -264,9 +273,9 @@
 
         .photo-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
         }
 
         .photo-card {
@@ -283,26 +292,53 @@
 
         .photo-card img {
             width: 100%;
-            height: 200px;
+            height: 150px;
             object-fit: cover;
         }
 
         .photo-info {
-            padding: 15px;
+            padding: 10px;
+            font-size: 0.85em;
         }
 
         .delete-btn {
             background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%);
             padding: 8px 15px;
-            font-size: 0.9em;
+            font-size: 0.85em;
         }
 
-        .diary-entry {
+        .diary-entry, .message-item {
             background: rgba(255,255,255,0.1);
-            padding: 20px;
-            border-radius: 15px;
-            margin: 15px 0;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 12px 0;
             border-left: 4px solid #f5576c;
+        }
+
+        .message-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .message-content {
+            flex: 1;
+            min-width: 200px;
+            word-break: break-word;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            padding: 8px 15px;
+            font-size: 0.85em;
         }
 
         .emoji-picker {
@@ -323,7 +359,7 @@
 
         .emoji-grid {
             display: grid;
-            grid-template-columns: repeat(8, 1fr);
+            grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
             gap: 5px;
         }
 
@@ -342,44 +378,21 @@
             transform: scale(1.2);
         }
 
-        .message-item {
-            background: rgba(255,255,255,0.1);
-            padding: 15px;
-            border-radius: 10px;
-            margin: 10px 0;
-            border-left: 4px solid #f5576c;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .message-content {
-            flex: 1;
-            margin-right: 15px;
-        }
-
-        .message-actions {
-            display: flex;
-            gap: 5px;
-        }
-
-        .edit-btn {
-            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
-            padding: 8px 15px;
-            font-size: 0.9em;
-        }
-
         .calendar-container {
             background: rgba(255,255,255,0.1);
             border-radius: 15px;
-            padding: 20px;
+            padding: 15px;
         }
 
         .calendar-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
+        }
+
+        .calendar-header h3 {
+            font-size: clamp(1em, 4vw, 1.5em);
         }
 
         .calendar-grid {
@@ -395,9 +408,10 @@
             justify-content: center;
             padding: 5px;
             background: rgba(255,255,255,0.1);
-            border-radius: 10px;
+            border-radius: 8px;
             cursor: pointer;
             transition: all 0.3s ease;
+            font-size: clamp(0.7em, 2vw, 1em);
         }
 
         .calendar-day:hover {
@@ -412,10 +426,11 @@
 
         .event-item {
             background: rgba(76, 175, 80, 0.3);
-            padding: 15px;
+            padding: 12px;
             border-radius: 10px;
             margin: 10px 0;
             border-left: 4px solid #4CAF50;
+            font-size: 0.9em;
         }
 
         .modal {
@@ -429,6 +444,7 @@
             background: rgba(0,0,0,0.8);
             justify-content: center;
             align-items: center;
+            padding: 20px;
         }
 
         .modal.active {
@@ -438,7 +454,7 @@
         .modal-content {
             background: rgba(255,255,255,0.15);
             backdrop-filter: blur(10px);
-            padding: 30px;
+            padding: 20px;
             border-radius: 20px;
             max-width: 90%;
             max-height: 90%;
@@ -448,6 +464,22 @@
         .modal-content img {
             max-width: 100%;
             border-radius: 10px;
+        }
+
+        .partner-setup {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .partner-info {
+            background: rgba(76, 175, 80, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #4CAF50;
         }
 
         @keyframes fadeIn {
@@ -461,16 +493,49 @@
         }
 
         @media (max-width: 768px) {
-            h1 { font-size: 2em; }
-            .magic-button { width: 150px; height: 150px; font-size: 1.2em; }
-            .card { padding: 20px; }
-            .tab-btn { padding: 10px 15px; font-size: 0.85em; }
-            .emoji-grid { grid-template-columns: repeat(6, 1fr); }
+            .login-box {
+                padding: 25px 15px;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+            
+            .tabs {
+                gap: 5px;
+            }
+            
+            .tab-btn {
+                padding: 8px 12px;
+                font-size: 0.8em;
+            }
+            
+            .message-actions button {
+                padding: 6px 12px;
+                font-size: 0.8em;
+            }
+            
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            
+            .user-info {
+                position: relative;
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .user-info {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- PANTALLA DE LOGIN/REGISTRO -->
     <div id="loginScreen" class="login-container">
         <div class="login-box">
             <h1>💕 Time of Love</h1>
@@ -480,31 +545,27 @@
                 <button onclick="switchAuthTab('register')">Registrarse</button>
             </div>
 
-            <!-- Formulario de Login -->
             <div id="loginForm" class="auth-form active">
                 <input type="email" id="loginEmail" placeholder="Email">
                 <input type="password" id="loginPassword" placeholder="Contraseña">
-                <input type="text" id="loginDisplayName" placeholder="Tu nombre (Esposo/Esposa)">
                 <button onclick="login()" style="width: 100%;">Entrar</button>
             </div>
 
-            <!-- Formulario de Registro -->
             <div id="registerForm" class="auth-form">
                 <input type="email" id="registerEmail" placeholder="Email">
-                <input type="password" id="registerPassword" placeholder="Contraseña (mínimo 6 caracteres)">
-                <input type="text" id="registerDisplayName" placeholder="Tu nombre (Esposo/Esposa)">
+                <input type="password" id="registerPassword" placeholder="Contraseña (mínimo 6)">
+                <input type="text" id="registerDisplayName" placeholder="Tu nombre">
                 <button onclick="register()" style="width: 100%;">Crear Cuenta</button>
             </div>
 
-            <p style="text-align: center; margin-top: 20px; font-size: 0.9em; opacity: 0.8;">
-                Ambos deben registrarse con su email y contraseña 💕
+            <p style="text-align: center; margin-top: 15px; font-size: 0.85em; opacity: 0.8;">
+                Crea tu cuenta y conecta con tu pareja 💕
             </p>
         </div>
     </div>
 
     <button class="night-mode-toggle" onclick="toggleNightMode()">🌙</button>
 
-    <!-- APLICACIÓN PRINCIPAL -->
     <div id="mainApp" class="container">
         <header>
             <h1>⏰ Time of Love 💕</h1>
@@ -515,6 +576,18 @@
             </div>
         </header>
 
+        <div id="partnerSetup" class="partner-setup" style="display:none;">
+            <h3>👫 Conecta con tu pareja</h3>
+            <p style="margin: 10px 0; opacity: 0.9;">Ingresa el email de tu pareja para conectar sus cuentas</p>
+            <input type="email" id="partnerEmail" placeholder="Email de tu pareja">
+            <button onclick="connectPartner()">💕 Conectar</button>
+        </div>
+
+        <div id="partnerInfo" class="partner-info" style="display:none;">
+            <p>💕 Conectado con: <strong id="partnerName"></strong></p>
+            <button onclick="disconnectPartner()" class="delete-btn" style="margin-top: 10px;">Desconectar</button>
+        </div>
+
         <div class="tabs">
             <button class="tab-btn active" onclick="showTab('magic')">✨ Botón</button>
             <button class="tab-btn" onclick="showTab('photos')">📷 Fotos</button>
@@ -522,10 +595,9 @@
             <button class="tab-btn" onclick="showTab('diary')">📖 Diario</button>
         </div>
 
-        <!-- BOTÓN MÁGICO -->
         <div id="magic" class="content-section active">
             <div class="card">
-                <h2 style="text-align: center; margin-bottom: 20px;">✨ Mensajes para tu pareja</h2>
+                <h2 style="text-align: center; margin-bottom: 15px;">✨ Mensajes para tu pareja</h2>
                 <button class="magic-button" onclick="showMagicMessage()">💕<br>Presiónαme</button>
                 <div id="magicDisplay" class="message-display">
                     Presiona el botón mágico... 💫
@@ -533,8 +605,7 @@
             </div>
 
             <div class="card">
-                <h3>➕ Enviar mensaje a tu pareja</h3>
-                <p style="opacity: 0.8; margin-bottom: 15px;">Este mensaje solo lo verá tu pareja</p>
+                <h3>➕ Enviar mensaje</h3>
                 <button onclick="toggleEmojiPicker()" style="background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3);">😊 Emojis</button>
                 <div id="emojiPicker" class="emoji-picker"></div>
                 <textarea id="newMessage" rows="3" placeholder="Escribe un mensaje dulce..."></textarea>
@@ -542,12 +613,11 @@
             </div>
 
             <div class="card">
-                <h3>📝 Tus mensajes enviados</h3>
+                <h3>📝 Tus mensajes</h3>
                 <div id="sentMessagesList"></div>
             </div>
         </div>
 
-        <!-- FOTOS -->
         <div id="photos" class="content-section">
             <div class="card">
                 <h2>📷 Nuestros Recuerdos</h2>
@@ -558,7 +628,6 @@
             </div>
         </div>
 
-        <!-- CALENDARIO -->
         <div id="calendar" class="content-section">
             <div class="card">
                 <h2>📅 Nuestro Calendario</h2>
@@ -570,7 +639,7 @@
                     </div>
                     <div class="calendar-grid" id="calendarGrid"></div>
                 </div>
-                <div style="margin-top: 20px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                <div style="margin-top: 15px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 15px;">
                     <h3>➕ Agregar Evento</h3>
                     <input type="text" id="eventTitle" placeholder="Título">
                     <input type="date" id="eventDate">
@@ -581,7 +650,6 @@
             </div>
         </div>
 
-        <!-- DIARIO -->
         <div id="diary" class="content-section">
             <div class="card">
                 <h2>📖 Nuestro Diario</h2>
@@ -608,6 +676,7 @@
         let currentUser = null;
         let currentUserEmail = null;
         let currentDisplayName = null;
+        let partnerEmail = null;
         let currentDate = new Date();
         let editingMessageId = null;
 
@@ -650,15 +719,19 @@
                 email: email,
                 password: password,
                 options: {
-                    data: {
-                        display_name: displayName
-                    }
+                    data: { display_name: displayName }
                 }
             });
 
             if (error) {
                 alert('Error al registrarse: ' + error.message);
             } else {
+                // Crear perfil de usuario
+                await supabase.from('user_profiles').insert([{
+                    email: email,
+                    display_name: displayName
+                }]);
+                
                 alert('¡Cuenta creada! Ya puedes iniciar sesión 💕');
                 switchAuthTab('login');
             }
@@ -667,9 +740,8 @@
         async function login() {
             const email = document.getElementById('loginEmail').value.trim();
             const password = document.getElementById('loginPassword').value;
-            const displayName = document.getElementById('loginDisplayName').value.trim();
 
-            if (!email || !password || !displayName) {
+            if (!email || !password) {
                 alert('Completa todos los campos');
                 return;
             }
@@ -684,13 +756,101 @@
             } else {
                 currentUser = data.user.id;
                 currentUserEmail = email;
-                currentDisplayName = displayName;
                 
-                document.getElementById('currentUser').textContent = displayName;
-                document.getElementById('loginScreen').style.display = 'none';
-                document.getElementById('mainApp').classList.add('active');
-                loadAllData();
+                // Obtener perfil
+                const { data: profile } = await supabase
+                    .from('user_profiles')
+                    .select('*')
+                    .eq('email', email)
+                    .single();
+                
+                if (profile) {
+                    currentDisplayName = profile.display_name;
+                    partnerEmail = profile.partner_email;
+                    
+                    document.getElementById('currentUser').textContent = currentDisplayName;
+                    document.getElementById('loginScreen').style.display = 'none';
+                    document.getElementById('mainApp').classList.add('active');
+                    
+                    if (partnerEmail) {
+                        // Obtener nombre de pareja
+                        const { data: partnerProfile } = await supabase
+                            .from('user_profiles')
+                            .select('display_name')
+                            .eq('email', partnerEmail)
+                            .single();
+                        
+                        if (partnerProfile) {
+                            document.getElementById('partnerName').textContent = partnerProfile.display_name;
+                            document.getElementById('partnerInfo').style.display = 'block';
+                        }
+                    } else {
+                        document.getElementById('partnerSetup').style.display = 'block';
+                    }
+                    
+                    loadAllData();
+                }
             }
+        }
+
+        async function connectPartner() {
+            const email = document.getElementById('partnerEmail').value.trim();
+            
+            if (!email) {
+                alert('Ingresa el email de tu pareja');
+                return;
+            }
+            
+            if (email === currentUserEmail) {
+                alert('No puedes conectarte contigo mismo 😅');
+                return;
+            }
+
+            // Verificar que el usuario existe
+            const { data: partnerExists } = await supabase
+                .from('user_profiles')
+                .select('*')
+                .eq('email', email)
+                .single();
+            
+            if (!partnerExists) {
+                alert('Ese email no está registrado. Tu pareja debe crear su cuenta primero.');
+                return;
+            }
+
+            // Conectar ambos perfiles
+            await supabase.from('user_profiles')
+                .update({ partner_email: email })
+                .eq('email', currentUserEmail);
+            
+            await supabase.from('user_profiles')
+                .update({ partner_email: currentUserEmail })
+                .eq('email', email);
+            
+            partnerEmail = email;
+            document.getElementById('partnerName').textContent = partnerExists.display_name;
+            document.getElementById('partnerSetup').style.display = 'none';
+            document.getElementById('partnerInfo').style.display = 'block';
+            alert('¡Conectados! 💕');
+        }
+
+        async function disconnectPartner() {
+            if (!confirm('¿Desconectar de tu pareja?')) {
+                return;
+            }
+
+            await supabase.from('user_profiles')
+                .update({ partner_email: null })
+                .eq('email', currentUserEmail);
+            
+            await supabase.from('user_profiles')
+                .update({ partner_email: null })
+                .eq('email', partnerEmail);
+            
+            partnerEmail = null;
+            document.getElementById('partnerInfo').style.display = 'none';
+            document.getElementById('partnerSetup').style.display = 'block';
+            alert('Desconectados');
         }
 
         async function logout() {
@@ -698,6 +858,7 @@
             currentUser = null;
             currentUserEmail = null;
             currentDisplayName = null;
+            partnerEmail = null;
             document.getElementById('loginScreen').style.display = 'flex';
             document.getElementById('mainApp').classList.remove('active');
         }
@@ -742,10 +903,16 @@
         }
 
         async function showMagicMessage() {
+            if (!partnerEmail) {
+                document.getElementById('magicDisplay').textContent = 'Primero conecta con tu pareja 💕';
+                return;
+            }
+
             const { data } = await supabase
                 .from('messages')
                 .select('*')
-                .neq('from_email', currentUserEmail);
+                .eq('from_email', partnerEmail)
+                .eq('to_email', currentUserEmail);
             
             const display = document.getElementById('magicDisplay');
             if (!data || data.length === 0) {
@@ -757,6 +924,11 @@
         }
 
         async function addCustomMessage() {
+            if (!partnerEmail) {
+                alert('Primero conecta con tu pareja');
+                return;
+            }
+
             const msg = document.getElementById('newMessage').value.trim();
             if (!msg) {
                 alert('Escribe un mensaje primero');
@@ -769,6 +941,7 @@
             } else {
                 await supabase.from('messages').insert([{
                     from_email: currentUserEmail,
+                    to_email: partnerEmail,
                     from_name: currentDisplayName,
                     message: msg
                 }]);
@@ -780,10 +953,13 @@
         }
 
         async function displaySentMessages() {
+            if (!partnerEmail) return;
+
             const { data } = await supabase
                 .from('messages')
                 .select('*')
                 .eq('from_email', currentUserEmail)
+                .eq('to_email', partnerEmail)
                 .order('created_at', { ascending: false });
             
             const list = document.getElementById('sentMessagesList');
@@ -823,7 +999,12 @@
             }
         }
 
-       async function uploadPhotos() {
+        async function uploadPhotos() {
+            if (!partnerEmail) {
+                alert('Primero conecta con tu pareja');
+                return;
+            }
+
             const input = document.getElementById('photoInput');
             const caption = document.getElementById('photoCaption').value.trim();
             
@@ -836,6 +1017,8 @@
                 const reader = new FileReader();
                 reader.onloadend = async () => {
                     await supabase.from('photos').insert([{
+                        user_email: currentUserEmail,
+                        partner_email: partnerEmail,
                         data: reader.result,
                         caption: caption,
                         author: currentDisplayName
@@ -851,9 +1034,12 @@
         }
 
         async function displayPhotos() {
+            if (!partnerEmail) return;
+
             const { data } = await supabase
                 .from('photos')
                 .select('*')
+                .or(`user_email.eq.${currentUserEmail},partner_email.eq.${currentUserEmail}`)
                 .order('created_at', { ascending: false });
             
             const gallery = document.getElementById('photoGallery');
@@ -910,14 +1096,15 @@
             const grid = document.getElementById('calendarGrid');
             grid.innerHTML = '';
             
-            const dayHeaders = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+            const dayHeaders = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
             dayHeaders.forEach(day => {
                 const header = document.createElement('div');
                 header.style.textAlign = 'center';
-                header.style.padding = '10px';
+                header.style.padding = '8px';
                 header.style.fontWeight = 'bold';
                 header.style.background = 'rgba(255,255,255,0.2)';
                 header.style.borderRadius = '5px';
+                header.style.fontSize = 'clamp(0.7em, 2vw, 1em)';
                 header.textContent = day;
                 grid.appendChild(header);
             });
@@ -970,6 +1157,11 @@
         }
 
         async function addEvent() {
+            if (!partnerEmail) {
+                alert('Primero conecta con tu pareja');
+                return;
+            }
+
             const title = document.getElementById('eventTitle').value.trim();
             const date = document.getElementById('eventDate').value;
             const description = document.getElementById('eventDescription').value.trim();
@@ -980,6 +1172,8 @@
             }
 
             await supabase.from('events').insert([{
+                user_email: currentUserEmail,
+                partner_email: partnerEmail,
                 title,
                 date,
                 description,
@@ -996,10 +1190,13 @@
         }
 
         async function displayEvents() {
+            if (!partnerEmail) return;
+
             const today = new Date().toISOString().split('T')[0];
             const { data } = await supabase
                 .from('events')
                 .select('*')
+                .or(`user_email.eq.${currentUserEmail},partner_email.eq.${currentUserEmail}`)
                 .gte('date', today)
                 .order('date', { ascending: true });
             
@@ -1018,8 +1215,8 @@
                     <h4>${event.title}</h4>
                     <div style="margin: 5px 0;">📅 ${event.date}</div>
                     ${event.description ? `<div style="margin: 5px 0;">${event.description}</div>` : ''}
-                    <div style="font-size: 0.9em; opacity: 0.8; margin-top: 5px;">Por: ${event.author}</div>
-                    <button onclick="deleteEvent(${event.id})" class="delete-btn" style="margin-top: 10px;">🗑️ Eliminar</button>
+                    <div style="font-size: 0.85em; opacity: 0.8; margin-top: 5px;">Por: ${event.author}</div>
+                    <button onclick="deleteEvent(${event.id})" class="delete-btn" style="margin-top: 8px;">🗑️</button>
                 `;
                 list.appendChild(div);
             });
@@ -1032,6 +1229,11 @@
         }
 
         async function addDiaryEntry() {
+            if (!partnerEmail) {
+                alert('Primero conecta con tu pareja');
+                return;
+            }
+
             const entry = document.getElementById('diaryEntry').value.trim();
             
             if (!entry) {
@@ -1040,6 +1242,8 @@
             }
 
             await supabase.from('diary').insert([{
+                user_email: currentUserEmail,
+                partner_email: partnerEmail,
                 author: currentDisplayName,
                 entry: entry
             }]);
@@ -1049,9 +1253,12 @@
         }
 
         async function displayDiaryEntries() {
+            if (!partnerEmail) return;
+
             const { data } = await supabase
                 .from('diary')
                 .select('*')
+                .or(`user_email.eq.${currentUserEmail},partner_email.eq.${currentUserEmail}`)
                 .order('created_at', { ascending: false });
             
             const list = document.getElementById('diaryList');
@@ -1071,7 +1278,7 @@
                     </div>
                     <div style="line-height: 1.6;">${item.entry}</div>
                     ${item.author === currentDisplayName ? 
-                        `<button class="delete-btn" onclick="deleteDiaryEntry(${item.id})" style="margin-top: 10px;">🗑️ Eliminar</button>` : ''}
+                        `<button class="delete-btn" onclick="deleteDiaryEntry(${item.id})" style="margin-top: 10px;">🗑️</button>` : ''}
                 `;
                 list.appendChild(div);
             });
