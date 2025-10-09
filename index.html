@@ -80,46 +80,6 @@
             display: block;
         }
 
-        .loading {
-            display: none;
-            text-align: center;
-            padding: 20px;
-        }
-
-        .loading.active {
-            display: block;
-        }
-
-        .spinner {
-            border: 3px solid rgba(255,255,255,0.3);
-            border-top: 3px solid white;
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 10px;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .error-msg {
-            background: rgba(255, 107, 107, 0.3);
-            border: 1px solid #ff6b6b;
-            color: #ff9999;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            display: none;
-            font-size: 0.9em;
-        }
-
-        .error-msg.active {
-            display: block;
-        }
-
         .container {
             max-width: 1100px;
             margin: 0 auto;
@@ -311,6 +271,201 @@
             box-shadow: 0 5px 20px rgba(245, 87, 108, 0.5);
         }
 
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .photo-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .photo-card:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .photo-info {
+            padding: 10px;
+            font-size: 0.85em;
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%);
+            padding: 8px 15px;
+            font-size: 0.85em;
+        }
+
+        .diary-entry, .message-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 12px;
+            margin: 12px 0;
+            border-left: 4px solid #f5576c;
+        }
+
+        .message-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .message-content {
+            flex: 1;
+            min-width: 200px;
+            word-break: break-word;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            padding: 8px 15px;
+            font-size: 0.85em;
+        }
+
+        .emoji-picker {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 10px 0;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .emoji-picker.active {
+            display: block;
+        }
+
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+            gap: 5px;
+        }
+
+        .emoji-btn {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            font-size: 1.5em;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .emoji-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.2);
+        }
+
+        .calendar-container {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 15px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .calendar-header h3 {
+            font-size: clamp(1em, 4vw, 1.5em);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: clamp(0.7em, 2vw, 1em);
+        }
+
+        .calendar-day:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        .calendar-day.today {
+            background: rgba(245, 87, 108, 0.4);
+            border: 2px solid #f5576c;
+        }
+
+        .event-item {
+            background: rgba(76, 175, 80, 0.3);
+            padding: 12px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #4CAF50;
+            font-size: 0.9em;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 20px;
+            max-width: 90%;
+            max-height: 90%;
+            overflow: auto;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
         .partner-setup {
             background: rgba(255,255,255,0.2);
             padding: 20px;
@@ -345,6 +500,38 @@
             .card {
                 padding: 15px;
             }
+            
+            .tabs {
+                gap: 5px;
+            }
+            
+            .tab-btn {
+                padding: 8px 12px;
+                font-size: 0.8em;
+            }
+            
+            .message-actions button {
+                padding: 6px 12px;
+                font-size: 0.8em;
+            }
+            
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            
+            .user-info {
+                position: relative;
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .user-info {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+            }
         }
     </style>
 </head>
@@ -352,13 +539,6 @@
     <div id="loginScreen" class="login-container">
         <div class="login-box">
             <h1>💕 Time of Love</h1>
-            
-            <div class="error-msg" id="errorMsg"></div>
-            
-            <div class="loading" id="loading">
-                <div class="spinner"></div>
-                <p>Procesando...</p>
-            </div>
             
             <div class="tab-switch">
                 <button class="active" onclick="switchAuthTab('login')">Iniciar Sesión</button>
@@ -405,25 +585,29 @@
 
         <div id="partnerInfo" class="partner-info" style="display:none;">
             <p>💕 Conectado con: <strong id="partnerName"></strong></p>
-            <button onclick="disconnectPartner()" class="logout-btn" style="margin-top: 10px;">Desconectar</button>
+            <button onclick="disconnectPartner()" class="delete-btn" style="margin-top: 10px;">Desconectar</button>
         </div>
 
         <div class="tabs">
             <button class="tab-btn active" onclick="showTab('magic')">✨ Botón</button>
+            <button class="tab-btn" onclick="showTab('photos')">📷 Fotos</button>
+            <button class="tab-btn" onclick="showTab('calendar')">📅 Calendario</button>
             <button class="tab-btn" onclick="showTab('diary')">📖 Diario</button>
         </div>
 
         <div id="magic" class="content-section active">
             <div class="card">
                 <h2 style="text-align: center; margin-bottom: 15px;">✨ Mensajes para tu pareja</h2>
-                <button class="magic-button" onclick="showMagicMessage()">💕<br>Presióname</button>
+                <button class="magic-button" onclick="showMagicMessage()">💕<br>Presiónαme</button>
                 <div id="magicDisplay" class="message-display">
-                    Presiona el botón mágico... 👫
+                    Presiona el botón mágico... 💫
                 </div>
             </div>
 
             <div class="card">
                 <h3>➕ Enviar mensaje</h3>
+                <button onclick="toggleEmojiPicker()" style="background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3);">😊 Emojis</button>
+                <div id="emojiPicker" class="emoji-picker"></div>
                 <textarea id="newMessage" rows="3" placeholder="Escribe un mensaje dulce..."></textarea>
                 <button onclick="addCustomMessage()">💌 Enviar</button>
             </div>
@@ -431,6 +615,38 @@
             <div class="card">
                 <h3>📝 Tus mensajes</h3>
                 <div id="sentMessagesList"></div>
+            </div>
+        </div>
+
+        <div id="photos" class="content-section">
+            <div class="card">
+                <h2>📷 Nuestros Recuerdos</h2>
+                <input type="file" id="photoInput" accept="image/*" multiple>
+                <textarea id="photoCaption" rows="2" placeholder="Descripción..."></textarea>
+                <button onclick="uploadPhotos()">📤 Subir</button>
+                <div id="photoGallery" class="photo-grid"></div>
+            </div>
+        </div>
+
+        <div id="calendar" class="content-section">
+            <div class="card">
+                <h2>📅 Nuestro Calendario</h2>
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button onclick="changeMonth(-1)">◀</button>
+                        <h3 id="currentMonth"></h3>
+                        <button onclick="changeMonth(1)">▶</button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                </div>
+                <div style="margin-top: 15px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                    <h3>➕ Agregar Evento</h3>
+                    <input type="text" id="eventTitle" placeholder="Título">
+                    <input type="date" id="eventDate">
+                    <textarea id="eventDescription" rows="2" placeholder="Descripción"></textarea>
+                    <button onclick="addEvent()">📝 Guardar</button>
+                </div>
+                <div id="eventsList"></div>
             </div>
         </div>
 
@@ -444,6 +660,13 @@
         </div>
     </div>
 
+    <div id="photoModal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button onclick="closeModal()" class="delete-btn">❌ Cerrar</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const SUPABASE_URL = 'https://bkarodpgkwklrgqbxbvt.supabase.co';
@@ -454,20 +677,15 @@
         let currentUserEmail = null;
         let currentDisplayName = null;
         let partnerEmail = null;
+        let currentDate = new Date();
         let editingMessageId = null;
 
-        function showError(message) {
-            const errorDiv = document.getElementById('errorMsg');
-            errorDiv.textContent = message;
-            errorDiv.classList.add('active');
-            setTimeout(() => {
-                errorDiv.classList.remove('active');
-            }, 5000);
-        }
-
-        function showLoading(show) {
-            document.getElementById('loading').classList.toggle('active', show);
-        }
+        const emojis = {
+            'Amor': ['❤️', '💕', '💖', '💗', '💓', '💞', '💘', '💝'],
+            'Felices': ['😊', '😄', '😁', '😃', '🤗', '🥳', '🎉', '✨'],
+            'Romántico': ['🌹', '🌺', '💐', '🎁', '🍰', '🥂', '🔥'],
+            'Lindos': ['🐰', '🐻', '🐱', '🦄', '🦋', '🌈', '🌙', '⭐']
+        };
 
         function switchAuthTab(tab) {
             document.querySelectorAll('.tab-switch button').forEach(btn => btn.classList.remove('active'));
@@ -488,149 +706,165 @@
             const displayName = document.getElementById('registerDisplayName').value.trim();
 
             if (!email || !password || !displayName) {
-                showError('Completa todos los campos');
+                alert('Completa todos los campos');
                 return;
             }
 
             if (password.length < 6) {
-                showError('La contraseña debe tener al menos 6 caracteres');
+                alert('La contraseña debe tener al menos 6 caracteres');
                 return;
             }
 
-            showLoading(true);
+            const { data, error } = await supabase.auth.signUp({
+                email: email,
+                password: password,
+                options: {
+                    data: { display_name: displayName }
+                }
+            });
 
-            try {
-                const { data, error } = await supabase.auth.signUp({
-                    email: email,
-                    password: password,
-                    options: {
-                        data: { display_name: displayName }
-                    }
-                });
-
-                if (error) throw error;
-
+            if (error) {
+                alert('Error al registrarse: ' + error.message);
+            } else {
+                // Crear perfil de usuario
                 await supabase.from('user_profiles').insert([{
                     email: email,
                     display_name: displayName
                 }]);
                 
-                showError('¡Cuenta creada! Ya puedes iniciar sesión 💕');
+                alert('¡Cuenta creada! Ya puedes iniciar sesión 💕');
                 switchAuthTab('login');
-            } catch (error) {
-                showError('Error al registrarse: ' + error.message);
-            } finally {
-                showLoading(false);
             }
         }
 
         async function login() {
-            const email = document.getElementById('loginEmail').value.trim();
-            const password = document.getElementById('loginPassword').value;
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
 
-            if (!email || !password) {
-                showError('Completa todos los campos');
-                return;
-            }
+    if (!email || !password) {
+        alert('Completa todos los campos');
+        return;
+    }
 
-            showLoading(true);
+    console.log('Intentando login con:', email); // DEBUG
 
-            try {
-                const { data, error } = await supabase.auth.signInWithPassword({
-                    email: email,
-                    password: password
-                });
+    const { data, error } = await supabase.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
 
-                if (error) throw error;
+    if (error) {
+        console.error('Error de autenticación:', error); // DEBUG
+        alert('Error al iniciar sesión: ' + error.message);
+        return;
+    }
 
-                currentUser = data.user.id;
-                currentUserEmail = email;
-                
-                const { data: profile, error: profileError } = await supabase
-                    .from('user_profiles')
-                    .select('*')
-                    .eq('email', email)
-                    .single();
-                
-                if (profileError) throw profileError;
-
-                if (profile) {
-                    currentDisplayName = profile.display_name;
-                    partnerEmail = profile.partner_email;
-                    
-                    document.getElementById('currentUser').textContent = currentDisplayName;
-                    document.getElementById('loginScreen').style.display = 'none';
-                    document.getElementById('mainApp').classList.add('active');
-                    
-                    if (partnerEmail) {
-                        const { data: partnerProfile } = await supabase
-                            .from('user_profiles')
-                            .select('display_name')
-                            .eq('email', partnerEmail)
-                            .single();
-                        
-                        if (partnerProfile) {
-                            document.getElementById('partnerName').textContent = partnerProfile.display_name;
-                            document.getElementById('partnerInfo').style.display = 'block';
-                        }
-                    } else {
-                        document.getElementById('partnerSetup').style.display = 'block';
-                    }
-                    
-                    loadAllData();
-                }
-            } catch (error) {
-                showError('Error al iniciar sesión: ' + error.message);
-            } finally {
-                showLoading(false);
-            }
+    console.log('Autenticación exitosa, buscando perfil...'); // DEBUG
+    
+    currentUser = data.user.id;
+    currentUserEmail = email;
+    
+    // Obtener perfil
+    const { data: profile, error: profileError } = await supabase
+        .from('user_profiles')
+        .select('*')
+        .eq('email', email)
+        .single();
+    
+    console.log('Perfil obtenido:', profile); // DEBUG
+    console.log('Error de perfil:', profileError); // DEBUG
+    
+    if (!profile) {
+        alert('No se encontró tu perfil. Verifica que te hayas registrado correctamente.');
+        console.error('Perfil no existe para:', email);
+        return;
+    }
+    
+    currentDisplayName = profile.display_name;
+    partnerEmail = profile.partner_email;
+    
+    document.getElementById('currentUser').textContent = currentDisplayName;
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('mainApp').classList.add('active');
+    
+    if (partnerEmail) {
+        // Obtener nombre de pareja
+        const { data: partnerProfile } = await supabase
+            .from('user_profiles')
+            .select('display_name')
+            .eq('email', partnerEmail)
+            .single();
+        
+        if (partnerProfile) {
+            document.getElementById('partnerName').textContent = partnerProfile.display_name;
+            document.getElementById('partnerInfo').style.display = 'block';
         }
+    } else {
+        document.getElementById('partnerSetup').style.display = 'block';
+    }
+    
+    loadAllData();
+    console.log('Login completado exitosamente'); // DEBUG
+}
 
         async function connectPartner() {
             const email = document.getElementById('partnerEmail').value.trim();
             
             if (!email) {
-                showError('Ingresa el email de tu pareja');
+                alert('Ingresa el email de tu pareja');
                 return;
             }
             
             if (email === currentUserEmail) {
-                showError('No puedes conectarte contigo mismo 😅');
+                alert('No puedes conectarte contigo mismo 😅');
                 return;
             }
 
-            showLoading(true);
-
-            try {
-                const { data: partnerExists } = await supabase
-                    .from('user_profiles')
-                    .select('*')
-                    .eq('email', email)
-                    .single();
-                
-                if (!partnerExists) {
-                    showError('Ese email no está registrado.');
-                    return;
-                }
-
-                await supabase.from('user_profiles')
-                    .update({ partner_email: email })
-                    .eq('email', currentUserEmail);
-                
-                await supabase.from('user_profiles')
-                    .update({ partner_email: currentUserEmail })
-                    .eq('email', email);
-                
-                partnerEmail = email;
-                document.getElementById('partnerName').textContent = partnerExists.display_name;
-                document.getElementById('partnerSetup').style.display = 'none';
-                document.getElementById('partnerInfo').style.display = 'block';
-                showError('¡Conectados! 💕');
-            } catch (error) {
-                showError('Error: ' + error.message);
-            } finally {
-                showLoading(false);
+            // Verificar que el usuario existe
+            const { data: partnerExists } = await supabase
+                .from('user_profiles')
+                .select('*')
+                .eq('email', email)
+                .single();
+            
+            if (!partnerExists) {
+                alert('Ese email no está registrado. Tu pareja debe crear su cuenta primero.');
+                return;
             }
+
+            // Conectar ambos perfiles
+            await supabase.from('user_profiles')
+                .update({ partner_email: email })
+                .eq('email', currentUserEmail);
+            
+            await supabase.from('user_profiles')
+                .update({ partner_email: currentUserEmail })
+                .eq('email', email);
+            
+            partnerEmail = email;
+            document.getElementById('partnerName').textContent = partnerExists.display_name;
+            document.getElementById('partnerSetup').style.display = 'none';
+            document.getElementById('partnerInfo').style.display = 'block';
+            alert('¡Conectados! 💕');
+        }
+
+        async function disconnectPartner() {
+            if (!confirm('¿Desconectar de tu pareja?')) {
+                return;
+            }
+
+            await supabase.from('user_profiles')
+                .update({ partner_email: null })
+                .eq('email', currentUserEmail);
+            
+            await supabase.from('user_profiles')
+                .update({ partner_email: null })
+                .eq('email', partnerEmail);
+            
+            partnerEmail = null;
+            document.getElementById('partnerInfo').style.display = 'none';
+            document.getElementById('partnerSetup').style.display = 'block';
+            alert('Desconectados');
         }
 
         async function logout() {
@@ -643,158 +877,430 @@
             document.getElementById('mainApp').classList.remove('active');
         }
 
+        function createEmojiPicker() {
+            const picker = document.getElementById('emojiPicker');
+            picker.innerHTML = '';
+            for (const [category, emojiList] of Object.entries(emojis)) {
+                const categoryDiv = document.createElement('div');
+                categoryDiv.style.marginBottom = '15px';
+                const title = document.createElement('div');
+                title.style.fontWeight = 'bold';
+                title.style.marginBottom = '8px';
+                title.textContent = category;
+                categoryDiv.appendChild(title);
+                const grid = document.createElement('div');
+                grid.className = 'emoji-grid';
+                emojiList.forEach(emoji => {
+                    const btn = document.createElement('button');
+                    btn.className = 'emoji-btn';
+                    btn.textContent = emoji;
+                    btn.onclick = () => insertEmoji(emoji);
+                    grid.appendChild(btn);
+                });
+                categoryDiv.appendChild(grid);
+                picker.appendChild(categoryDiv);
+            }
+        }
+
+        function toggleEmojiPicker() {
+            const picker = document.getElementById('emojiPicker');
+            if (picker.innerHTML === '') createEmojiPicker();
+            picker.classList.toggle('active');
+        }
+
+        function insertEmoji(emoji) {
+            const textarea = document.getElementById('newMessage');
+            const start = textarea.selectionStart;
+            const text = textarea.value;
+            textarea.value = text.substring(0, start) + emoji + text.substring(textarea.selectionEnd);
+            textarea.focus();
+        }
+
         async function showMagicMessage() {
             if (!partnerEmail) {
                 document.getElementById('magicDisplay').textContent = 'Primero conecta con tu pareja 💕';
                 return;
             }
 
-            try {
-                const { data } = await supabase
-                    .from('messages')
-                    .select('*')
-                    .eq('from_email', partnerEmail)
-                    .eq('to_email', currentUserEmail);
-                
-                const display = document.getElementById('magicDisplay');
-                if (!data || data.length === 0) {
-                    display.textContent = 'Tu pareja aún no te ha enviado mensajes 💕';
-                } else {
-                    const randomMsg = data[Math.floor(Math.random() * data.length)];
-                    display.textContent = randomMsg.message;
-                }
-            } catch (error) {
-                document.getElementById('magicDisplay').textContent = 'Error cargando mensajes';
+            const { data } = await supabase
+                .from('messages')
+                .select('*')
+                .eq('from_email', partnerEmail)
+                .eq('to_email', currentUserEmail);
+            
+            const display = document.getElementById('magicDisplay');
+            if (!data || data.length === 0) {
+                display.textContent = 'Tu pareja aún no te ha enviado mensajes 💕';
+            } else {
+                const randomMsg = data[Math.floor(Math.random() * data.length)];
+                display.textContent = randomMsg.message;
             }
         }
 
         async function addCustomMessage() {
             if (!partnerEmail) {
-                showError('Primero conecta con tu pareja');
+                alert('Primero conecta con tu pareja');
                 return;
             }
 
             const msg = document.getElementById('newMessage').value.trim();
             if (!msg) {
-                showError('Escribe un mensaje primero');
+                alert('Escribe un mensaje primero');
                 return;
             }
 
-            try {
+            if (editingMessageId !== null) {
+                await supabase.from('messages').update({ message: msg }).eq('id', editingMessageId);
+                editingMessageId = null;
+            } else {
                 await supabase.from('messages').insert([{
                     from_email: currentUserEmail,
                     to_email: partnerEmail,
                     from_name: currentDisplayName,
                     message: msg
                 }]);
-                
-                document.getElementById('newMessage').value = '';
-                showError('¡Mensaje enviado! 💕');
-                displaySentMessages();
-            } catch (error) {
-                showError('Error: ' + error.message);
             }
+            
+            document.getElementById('newMessage').value = '';
+            alert('¡Mensaje enviado! 💕');
+            displaySentMessages();
         }
 
         async function displaySentMessages() {
             if (!partnerEmail) return;
 
-            try {
-                const { data } = await supabase
-                    .from('messages')
-                    .select('*')
-                    .eq('from_email', currentUserEmail)
-                    .eq('to_email', partnerEmail)
-                    .order('created_at', { ascending: false });
+            const { data } = await supabase
+                .from('messages')
+                .select('*')
+                .eq('from_email', currentUserEmail)
+                .eq('to_email', partnerEmail)
+                .order('created_at', { ascending: false });
+            
+            const list = document.getElementById('sentMessagesList');
+            list.innerHTML = '';
+            
+            if (!data || data.length === 0) {
+                list.innerHTML = '<p style="opacity: 0.7; text-align: center;">No has enviado mensajes aún 💌</p>';
+                return;
+            }
+            
+            data.forEach((msg) => {
+                const div = document.createElement('div');
+                div.className = 'message-item';
+                div.innerHTML = `
+                    <div class="message-content">${msg.message}</div>
+                    <div class="message-actions">
+                        <button class="edit-btn" onclick="editMessage(${msg.id})">✏️</button>
+                        <button class="delete-btn" onclick="deleteMessage(${msg.id})">🗑️</button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        async function editMessage(id) {
+            const { data } = await supabase.from('messages').select('*').eq('id', id).single();
+            if (data) {
+                document.getElementById('newMessage').value = data.message;
+                editingMessageId = id;
+            }
+        }
+
+        async function deleteMessage(id) {
+            if (confirm('¿Eliminar este mensaje?')) {
+                await supabase.from('messages').delete().eq('id', id);
+                displaySentMessages();
+            }
+        }
+
+        async function uploadPhotos() {
+            if (!partnerEmail) {
+                alert('Primero conecta con tu pareja');
+                return;
+            }
+
+            const input = document.getElementById('photoInput');
+            const caption = document.getElementById('photoCaption').value.trim();
+            
+            if (!input.files.length) {
+                alert('Selecciona al menos una foto');
+                return;
+            }
+
+            for (const file of input.files) {
+                const reader = new FileReader();
+                reader.onloadend = async () => {
+                    await supabase.from('photos').insert([{
+                        user_email: currentUserEmail,
+                        partner_email: partnerEmail,
+                        data: reader.result,
+                        caption: caption,
+                        author: currentDisplayName
+                    }]);
+                    displayPhotos();
+                };
+                reader.readAsDataURL(file);
+            }
+
+            input.value = '';
+            document.getElementById('photoCaption').value = '';
+            alert('¡Fotos subidas! 📷');
+        }
+
+        async function displayPhotos() {
+            if (!partnerEmail) return;
+
+            const { data } = await supabase
+                .from('photos')
+                .select('*')
+                .or(`user_email.eq.${currentUserEmail},partner_email.eq.${currentUserEmail}`)
+                .order('created_at', { ascending: false });
+            
+            const gallery = document.getElementById('photoGallery');
+            gallery.innerHTML = '';
+            
+            if (!data || data.length === 0) {
+                gallery.innerHTML = '<p style="opacity: 0.7; text-align: center; grid-column: 1/-1;">No hay fotos aún 📷</p>';
+                return;
+            }
+
+            data.forEach(photo => {
+                const div = document.createElement('div');
+                div.className = 'photo-card';
+                div.onclick = () => openPhotoModal(photo);
                 
-                const list = document.getElementById('sentMessagesList');
-                list.innerHTML = '';
+                div.innerHTML = `
+                    <img src="${photo.data}" alt="Foto">
+                    <div class="photo-info">
+                        <div style="font-size: 0.9em; opacity: 0.8;">${photo.author}</div>
+                        <div style="margin-top: 5px;">${photo.caption || 'Sin descripción'}</div>
+                    </div>
+                `;
                 
-                if (!data || data.length === 0) {
-                    list.innerHTML = '<p style="opacity: 0.7; text-align: center;">No has enviado mensajes aún 💌</p>';
-                    return;
+                gallery.appendChild(div);
+            });
+        }
+
+        function openPhotoModal(photo) {
+            const modal = document.getElementById('photoModal');
+            const content = document.getElementById('modalContent');
+            
+            content.innerHTML = `
+                <img src="${photo.data}" alt="Foto">
+                <div style="margin-top: 20px;">
+                    <h3>${photo.author}</h3>
+                    <p style="margin: 10px 0;">${photo.caption || 'Sin descripción'}</p>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('photoModal').classList.remove('active');
+        }
+
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            document.getElementById('currentMonth').textContent = 
+                currentDate.toLocaleDateString('es', { month: 'long', year: 'numeric' });
+            
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+            
+            const dayHeaders = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+            dayHeaders.forEach(day => {
+                const header = document.createElement('div');
+                header.style.textAlign = 'center';
+                header.style.padding = '8px';
+                header.style.fontWeight = 'bold';
+                header.style.background = 'rgba(255,255,255,0.2)';
+                header.style.borderRadius = '5px';
+                header.style.fontSize = 'clamp(0.7em, 2vw, 1em)';
+                header.textContent = day;
+                grid.appendChild(header);
+            });
+            
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
+            const today = new Date().toDateString();
+            
+            for (let i = firstDay - 1; i >= 0; i--) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day';
+                day.style.opacity = '0.3';
+                day.textContent = daysInPrevMonth - i;
+                grid.appendChild(day);
+            }
+            
+            for (let i = 1; i <= daysInMonth; i++) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day';
+                day.textContent = i;
+                
+                const dateStr = new Date(year, month, i).toDateString();
+                if (dateStr === today) {
+                    day.classList.add('today');
                 }
                 
-                data.forEach((msg) => {
-                    const div = document.createElement('div');
-                    div.style.background = 'rgba(255,255,255,0.1)';
-                    div.style.padding = '15px';
-                    div.style.borderRadius = '12px';
-                    div.style.margin = '12px 0';
-                    div.style.borderLeft = '4px solid #f5576c';
-                    div.textContent = msg.message;
-                    list.appendChild(div);
-                });
-            } catch (error) {
-                console.error('Error cargando mensajes:', error);
+                const dateFormatted = new Date(year, month, i).toISOString().split('T')[0];
+                day.onclick = () => {
+                    document.getElementById('eventDate').value = dateFormatted;
+                };
+                
+                grid.appendChild(day);
             }
+            
+            const totalCells = grid.children.length - 7;
+            const remainingCells = 42 - totalCells;
+            for (let i = 1; i <= remainingCells; i++) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day';
+                day.style.opacity = '0.3';
+                day.textContent = i;
+                grid.appendChild(day);
+            }
+        }
+
+        function changeMonth(direction) {
+            currentDate.setMonth(currentDate.getMonth() + direction);
+            renderCalendar();
+        }
+
+        async function addEvent() {
+            if (!partnerEmail) {
+                alert('Primero conecta con tu pareja');
+                return;
+            }
+
+            const title = document.getElementById('eventTitle').value.trim();
+            const date = document.getElementById('eventDate').value;
+            const description = document.getElementById('eventDescription').value.trim();
+            
+            if (!title || !date) {
+                alert('Completa título y fecha');
+                return;
+            }
+
+            await supabase.from('events').insert([{
+                user_email: currentUserEmail,
+                partner_email: partnerEmail,
+                title,
+                date,
+                description,
+                author: currentDisplayName
+            }]);
+            
+            document.getElementById('eventTitle').value = '';
+            document.getElementById('eventDate').value = '';
+            document.getElementById('eventDescription').value = '';
+            
+            renderCalendar();
+            displayEvents();
+            alert('¡Evento agregado! 📅');
+        }
+
+        async function displayEvents() {
+            if (!partnerEmail) return;
+
+            const today = new Date().toISOString().split('T')[0];
+            const { data } = await supabase
+                .from('events')
+                .select('*')
+                .or(`user_email.eq.${currentUserEmail},partner_email.eq.${currentUserEmail}`)
+                .gte('date', today)
+                .order('date', { ascending: true });
+            
+            const list = document.getElementById('eventsList');
+            list.innerHTML = '';
+            
+            if (!data || data.length === 0) {
+                list.innerHTML = '<p style="opacity: 0.7; text-align: center;">No hay eventos próximos</p>';
+                return;
+            }
+
+            data.forEach(event => {
+                const div = document.createElement('div');
+                div.className = 'event-item';
+                div.innerHTML = `
+                    <h4>${event.title}</h4>
+                    <div style="margin: 5px 0;">📅 ${event.date}</div>
+                    ${event.description ? `<div style="margin: 5px 0;">${event.description}</div>` : ''}
+                    <div style="font-size: 0.85em; opacity: 0.8; margin-top: 5px;">Por: ${event.author}</div>
+                    <button onclick="deleteEvent(${event.id})" class="delete-btn" style="margin-top: 8px;">🗑️</button>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        async function deleteEvent(id) {
+            await supabase.from('events').delete().eq('id', id);
+            renderCalendar();
+            displayEvents();
         }
 
         async function addDiaryEntry() {
             if (!partnerEmail) {
-                showError('Primero conecta con tu pareja');
+                alert('Primero conecta con tu pareja');
                 return;
             }
 
             const entry = document.getElementById('diaryEntry').value.trim();
             
             if (!entry) {
-                showError('Escribe algo primero');
+                alert('Escribe algo primero');
                 return;
             }
 
-            try {
-                await supabase.from('diary').insert([{
-                    user_email: currentUserEmail,
-                    partner_email: partnerEmail,
-                    author: currentDisplayName,
-                    entry: entry
-                }]);
-                
-                document.getElementById('diaryEntry').value = '';
-                displayDiaryEntries();
-            } catch (error) {
-                showError('Error: ' + error.message);
-            }
+            await supabase.from('diary').insert([{
+                user_email: currentUserEmail,
+                partner_email: partnerEmail,
+                author: currentDisplayName,
+                entry: entry
+            }]);
+            
+            document.getElementById('diaryEntry').value = '';
+            displayDiaryEntries();
         }
 
         async function displayDiaryEntries() {
             if (!partnerEmail) return;
 
-            try {
-                const { data } = await supabase
-                    .from('diary')
-                    .select('*')
-                    .or(`user_email.eq.${currentUserEmail},partner_email.eq.${currentUserEmail}`)
-                    .order('created_at', { ascending: false });
-                
-                const list = document.getElementById('diaryList');
-                list.innerHTML = '';
-                
-                if (!data || data.length === 0) {
-                    list.innerHTML = '<p style="opacity: 0.7; text-align: center;">Aún no hay entradas</p>';
-                    return;
-                }
-                
-                data.forEach(item => {
-                    const div = document.createElement('div');
-                    div.style.background = 'rgba(255,255,255,0.1)';
-                    div.style.padding = '15px';
-                    div.style.borderRadius = '12px';
-                    div.style.margin = '12px 0';
-                    div.style.borderLeft = '4px solid #f5576c';
-                    
-                    div.innerHTML = `
-                        <div style="font-weight: bold; color: #f093fb; margin-bottom: 10px;">
-                            📅 ${new Date(item.created_at).toLocaleString('es')} - ${item.author}
-                        </div>
-                        <div style="line-height: 1.6;">${item.entry}</div>
-                    `;
-                    list.appendChild(div);
-                });
-            } catch (error) {
-                console.error('Error cargando diario:', error);
+            const { data } = await supabase
+                .from('diary')
+                .select('*')
+                .or(`user_email.eq.${currentUserEmail},partner_email.eq.${currentUserEmail}`)
+                .order('created_at', { ascending: false });
+            
+            const list = document.getElementById('diaryList');
+            list.innerHTML = '';
+            
+            if (!data || data.length === 0) {
+                list.innerHTML = '<p style="opacity: 0.7; text-align: center;">Aún no hay entradas</p>';
+                return;
             }
+            
+            data.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'diary-entry';
+                div.innerHTML = `
+                    <div style="font-weight: bold; color: #f093fb; margin-bottom: 10px;">
+                        📅 ${new Date(item.created_at).toLocaleString('es')} - ${item.author}
+                    </div>
+                    <div style="line-height: 1.6;">${item.entry}</div>
+                    ${item.author === currentDisplayName ? 
+                        `<button class="delete-btn" onclick="deleteDiaryEntry(${item.id})" style="margin-top: 10px;">🗑️</button>` : ''}
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        async function deleteDiaryEntry(id) {
+            await supabase.from('diary').delete().eq('id', id);
+            displayDiaryEntries();
         }
 
         function showTab(tabName) {
@@ -808,6 +1314,8 @@
             event.target.classList.add('active');
             
             if (tabName === 'magic') displaySentMessages();
+            if (tabName === 'photos') displayPhotos();
+            if (tabName === 'calendar') { renderCalendar(); displayEvents(); }
             if (tabName === 'diary') displayDiaryEntries();
         }
 
@@ -817,51 +1325,14 @@
 
         async function loadAllData() {
             displaySentMessages();
+            displayPhotos();
+            renderCalendar();
+            displayEvents();
             displayDiaryEntries();
         }
 
-        // Verificar sesión al cargar
-        window.onload = async function() {
-            try {
-                const { data: { session } } = await supabase.auth.getSession();
-                if (session) {
-                    currentUser = session.user.id;
-                    currentUserEmail = session.user.email;
-                    
-                    const { data: profile } = await supabase
-                        .from('user_profiles')
-                        .select('*')
-                        .eq('email', currentUserEmail)
-                        .single();
-                    
-                    if (profile) {
-                        currentDisplayName = profile.display_name;
-                        partnerEmail = profile.partner_email;
-                        
-                        document.getElementById('currentUser').textContent = currentDisplayName;
-document.getElementById('loginScreen').style.display = 'none';
-document.getElementById('mainApp').classList.add('active');
-
-if (partnerEmail) {
-    const { data: partnerProfile } = await supabase
-        .from('user_profiles')
-        .select('display_name')
-        .eq('email', partnerEmail)
-        .single();
-    
-    if (partnerProfile) {
-        document.getElementById('partnerName').textContent = partnerProfile.display_name;
-        document.getElementById('partnerInfo').style.display = 'block';
-    }
-} else {
-    document.getElementById('partnerSetup').style.display = 'block';
-}
-
-loadAllData();
-            }
-        } catch (error) {
-            console.error('Error verificando sesión:', error);
-        }
+        window.onload = function() {
+            // Inicia en pantalla de login
         };
     </script>
 </body>
