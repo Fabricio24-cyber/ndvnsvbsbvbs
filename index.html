@@ -17,6 +17,27 @@
             min-height: 100vh;
             color: #fff;
             transition: background 0.5s ease;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body.has-custom-bg::before {
+            opacity: 1;
         }
 
         body.night-mode {
@@ -208,10 +229,16 @@
             background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             border: none;
             color: white;
-            font-size: clamp(1.2em, 4vw, 1.5em);
+            font-size: clamp(1em, 3.5vw, 1.2em);
+            font-weight: 500;
             cursor: pointer;
             margin: 20px auto;
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.4;
+            padding: 20px;
             box-shadow: 0 10px 40px rgba(245, 87, 108, 0.5);
             transition: all 0.3s ease;
         }
@@ -578,6 +605,19 @@
             background: white;
         }
 
+        .wallpaper-preview {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 10px 0;
+            display: none;
+        }
+
+        .wallpaper-preview.active {
+            display: block;
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(-20px); }
             to { opacity: 1; transform: translateY(0); }
@@ -697,6 +737,7 @@
             <button class="tab-btn" onclick="showTab('minigames')">🎮 Juegos</button>
             <button class="tab-btn" onclick="showTab('calendar')">📅 Calendario</button>
             <button class="tab-btn" onclick="showTab('diary')">📖 Diario</button>
+            <button class="tab-btn" onclick="showTab('settings')">⚙️ Ajustes</button>
         </div>
 
         <div id="magic" class="content-section active">
@@ -820,6 +861,24 @@
                 <div id="diaryList"></div>
             </div>
         </div>
+
+        <div id="settings" class="content-section">
+            <div class="card">
+                <h2>⚙️ Personalización</h2>
+                
+                <h3>🖼️ Fondo de Pantalla</h3>
+                <p style="opacity: 0.8; margin: 10px 0;">Sube una imagen para personalizar el fondo de la app</p>
+                
+                <img id="wallpaperPreview" class="wallpaper-preview" alt="Vista previa">
+                
+                <input type="file" id="wallpaperInput" accept="image/*" onchange="previewWallpaper(this)">
+                
+                <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button onclick="applyWallpaper()">✅ Aplicar Fondo</button>
+                    <button onclick="removeWallpaper()" class="delete-btn">🗑️ Quitar Fondo</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <div id="photoModal" class="modal" onclick="closeModal()">
@@ -843,6 +902,7 @@
         let editingMessageId = null;
         let selectedAudioType = null;
         let minigameCount = 0;
+        let customWallpaper = null;
 
         const emojis = {
             'Amor': ['❤️', '💕', '💖', '💗', '💘', '💝', '💋', '💞'],
@@ -853,6 +913,82 @@
 
         // Verificar audios agendados cada minuto
         setInterval(checkScheduledAudios, 60000);
+
+        // Cargar wallpaper guardado al iniciar
+        function loadSavedWallpaper() {
+            const saved = localStorage.getItem('customWallpaper');
+            if (saved) {
+                customWallpaper = saved;
+                document.body.style.setProperty('background', 'none');
+                document.querySelector('body::before') || applyWallpaperStyle();
+                document.body.classList.add('has-custom-bg');
+            }
+        }
+
+        function applyWallpaperStyle() {
+            if (customWallpaper) {
+                const style = document.createElement('style');
+                style.id = 'custom-wallpaper-style';
+                style.textContent = `
+                    body::before {
+                        background-image: url('${customWallpaper}') !important;
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        function previewWallpaper(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    customWallpaper = e.target.result;
+                    const preview = document.getElementById('wallpaperPreview');
+                    preview.src = customWallpaper;
+                    preview.classList.add('active');
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function applyWallpaper() {
+            if (!customWallpaper) {
+                alert('Primero selecciona una imagen');
+                return;
+            }
+
+            localStorage.setItem('customWallpaper', customWallpaper);
+            
+            const existingStyle = document.getElementById('custom-wallpaper-style');
+            if (existingStyle) {
+                existingStyle.remove();
+            }
+            
+            applyWallpaperStyle();
+            document.body.classList.add('has-custom-bg');
+            
+            alert('¡Fondo aplicado! 🎨');
+        }
+
+        function removeWallpaper() {
+            localStorage.removeItem('customWallpaper');
+            customWallpaper = null;
+            
+            const existingStyle = document.getElementById('custom-wallpaper-style');
+            if (existingStyle) {
+                existingStyle.remove();
+            }
+            
+            document.body.classList.remove('has-custom-bg');
+            
+            const preview = document.getElementById('wallpaperPreview');
+            preview.classList.remove('active');
+            preview.src = '';
+            
+            document.getElementById('wallpaperInput').value = '';
+            
+            alert('Fondo removido');
+        }
 
         async function checkScheduledAudios() {
             if (!currentUserEmail || !partnerEmail) return;
@@ -1005,6 +1141,7 @@
                 document.getElementById('partnerSetup').style.display = 'block';
             }
             
+            loadSavedWallpaper();
             loadAllData();
             checkScheduledAudios();
         }
@@ -1807,6 +1944,16 @@
             if (tabName === 'minigames') loadMinigames();
             if (tabName === 'calendar') { renderCalendar(); displayEvents(); }
             if (tabName === 'diary') displayDiaryEntries();
+            if (tabName === 'settings') loadSettingsTab();
+        }
+
+        function loadSettingsTab() {
+            const saved = localStorage.getItem('customWallpaper');
+            if (saved) {
+                const preview = document.getElementById('wallpaperPreview');
+                preview.src = saved;
+                preview.classList.add('active');
+            }
         }
 
         function toggleNightMode() {
@@ -1825,7 +1972,7 @@
         }
 
         window.onload = function() {
-            // Inicia en pantalla de login
+            loadSavedWallpaper();
         };
     </script>
 </body>
