@@ -491,6 +491,93 @@
             color: #ffcccc;
         }
 
+        .audio-type-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .audio-type-card {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .audio-type-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .audio-type-card.selected {
+            background: rgba(240, 147, 251, 0.3);
+            border-color: #f093fb;
+        }
+
+        .audio-card {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 12px;
+            margin: 12px 0;
+            border-left: 4px solid #f093fb;
+        }
+
+        .audio-card.locked {
+            opacity: 0.6;
+            border-left-color: #ff6b6b;
+        }
+
+        .audio-card audio {
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .minigame-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .minigame-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            border: 2px dashed rgba(255,255,255,0.3);
+        }
+
+        .minigame-card:hover {
+            transform: scale(1.05);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .minigame-card.filled {
+            border: 2px solid #4CAF50;
+            background: rgba(76, 175, 80, 0.2);
+        }
+
+        .minigame-player {
+            background: rgba(0,0,0,0.5);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+
+        .minigame-player iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            border-radius: 10px;
+            background: white;
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(-20px); }
             to { opacity: 1; transform: translateY(0); }
@@ -532,6 +619,10 @@
                 position: relative;
                 width: 100%;
                 text-align: center;
+            }
+
+            .minigame-player iframe {
+                height: 400px;
             }
         }
 
@@ -588,7 +679,7 @@
         </header>
 
         <div id="partnerSetup" class="partner-setup" style="display:none;">
-            <h3>👫 Conecta con tu pareja</h3>
+            <h3>💫 Conecta con tu pareja</h3>
             <p style="margin: 10px 0; opacity: 0.9;">Ingresa el email de tu pareja para conectar sus cuentas</p>
             <input type="email" id="partnerEmail" placeholder="Email de tu pareja">
             <button onclick="connectPartner()">💕 Conectar</button>
@@ -602,6 +693,8 @@
         <div class="tabs">
             <button class="tab-btn active" onclick="showTab('magic')">✨ Botón</button>
             <button class="tab-btn" onclick="showTab('photos')">📷 Fotos</button>
+            <button class="tab-btn" onclick="showTab('audios')">🎵 Audios</button>
+            <button class="tab-btn" onclick="showTab('minigames')">🎮 Juegos</button>
             <button class="tab-btn" onclick="showTab('calendar')">📅 Calendario</button>
             <button class="tab-btn" onclick="showTab('diary')">📖 Diario</button>
         </div>
@@ -609,9 +702,9 @@
         <div id="magic" class="content-section active">
             <div class="card">
                 <h2 style="text-align: center; margin-bottom: 15px;">✨ Mensajes para tu pareja</h2>
-                <button class="magic-button" onclick="showMagicMessage()">💕<br>Presióname</button>
+                <button class="magic-button" onclick="showMagicMessage()">💕<br>Presiónamebutton>
                 <div id="magicDisplay" class="message-display">
-                    Presiona el botón mágico... 👫
+                    Presiona el botón mágico... 💫
                 </div>
             </div>
 
@@ -636,6 +729,64 @@
                 <textarea id="photoCaption" rows="2" placeholder="Descripción..."></textarea>
                 <button onclick="uploadPhotos()">📤 Subir</button>
                 <div id="photoGallery" class="photo-grid"></div>
+            </div>
+        </div>
+
+        <div id="audios" class="content-section">
+            <div class="card">
+                <h2>🎵 Nuestros Audios</h2>
+                
+                <h3 style="margin-top: 20px;">➕ Subir nuevo audio</h3>
+                <p style="opacity: 0.8; margin: 10px 0;">Selecciona el tipo de audio:</p>
+                
+                <div class="audio-type-selector">
+                    <div class="audio-type-card" onclick="selectAudioType('normal')">
+                        <div style="font-size: 2em; margin-bottom: 10px;">🎵</div>
+                        <h4>Normal</h4>
+                        <p style="font-size: 0.85em; opacity: 0.8; margin-top: 5px;">Editable siempre</p>
+                    </div>
+                    <div class="audio-type-card" onclick="selectAudioType('one_time')">
+                        <div style="font-size: 2em; margin-bottom: 10px;">⏱️</div>
+                        <h4>Una vez</h4>
+                        <p style="font-size: 0.85em; opacity: 0.8; margin-top: 5px;">Se borra al reproducir</p>
+                    </div>
+                    <div class="audio-type-card" onclick="selectAudioType('scheduled')">
+                        <div style="font-size: 2em; margin-bottom: 10px;">📅</div>
+                        <h4>Agendado</h4>
+                        <p style="font-size: 0.85em; opacity: 0.8; margin-top: 5px;">Bloqueado hasta fecha</p>
+                    </div>
+                </div>
+
+                <div id="audioUploadForm" style="display:none;">
+                    <input type="file" id="audioInput" accept="audio/*">
+                    <input type="text" id="audioTitle" placeholder="Título del audio">
+                    <input type="datetime-local" id="scheduleDate" style="display:none;">
+                    <button onclick="uploadAudio()">📤 Subir Audio</button>
+                </div>
+
+                <h3 style="margin-top: 30px;">🎧 Lista de audios</h3>
+                <div id="audiosList"></div>
+            </div>
+        </div>
+
+        <div id="minigames" class="content-section">
+            <div class="card">
+                <h2>🎮 Mini Juegos</h2>
+                <p style="opacity: 0.8; margin-bottom: 15px;">Máximo 3 mini juegos (espacios: <span id="minigameCount">0/3</span>)</p>
+                
+                <div class="minigame-grid" id="minigameGrid">
+                    <div class="minigame-card" onclick="uploadMinigame()">
+                        <div style="font-size: 3em;">➕</div>
+                        <p style="margin-top: 10px;">Agregar juego HTML</p>
+                    </div>
+                </div>
+
+                <div id="minigamePlayer" class="minigame-player" style="display:none;">
+                    <button onclick="closeMinigamePlayer()" class="delete-btn">✕ Cerrar</button>
+                    <iframe id="minigameFrame"></iframe>
+                </div>
+
+                <input type="file" id="minigameInput" accept=".html" style="display:none;" onchange="handleMinigameFile(this.files[0])">
             </div>
         </div>
 
@@ -690,13 +841,46 @@
         let partnerEmail = null;
         let currentDate = new Date();
         let editingMessageId = null;
+        let selectedAudioType = null;
+        let minigameCount = 0;
 
         const emojis = {
             'Amor': ['❤️', '💕', '💖', '💗', '💘', '💝', '💋', '💞'],
-            'Felices': ['😊', '😄', '😍', '😃', '🤗', '🥳', '🎉', '✨'],
-            'Romántico': ['🌹', '🌺', '🎀', '🎁', '🰀', '🥂', '🔥'],
+            'Felices': ['😊', '😄', '😁', '😃', '🤗', '🥳', '🎉', '✨'],
+            'Romántico': ['🌹', '🌺', '🎀', '🎁', '🍰', '🥂', '🔥'],
             'Lindos': ['🐰', '🐻', '🐱', '🦄', '🦋', '🌈', '🌙', '⭐']
         };
+
+        // Verificar audios agendados cada minuto
+        setInterval(checkScheduledAudios, 60000);
+
+        async function checkScheduledAudios() {
+            if (!currentUserEmail || !partnerEmail) return;
+
+            const now = new Date().toISOString();
+            const { data, error } = await supabase
+                .from('scheduled_audios')
+                .select('*')
+                .or(`user_email.eq.${currentUserEmail},partner_email.eq.${currentUserEmail}`)
+                .lte('unlock_date', now);
+
+            if (data && data.length > 0) {
+                for (const scheduledAudio of data) {
+                    await supabase.from('audios').insert({
+                        user_email: scheduledAudio.user_email,
+                        partner_email: scheduledAudio.partner_email,
+                        data: scheduledAudio.data,
+                        title: scheduledAudio.title,
+                        audio_type: 'normal',
+                        author: scheduledAudio.author
+                    });
+
+                    await supabase.from('scheduled_audios').delete().eq('id', scheduledAudio.id);
+                }
+                
+                displayAudios();
+            }
+        }
 
         function switchAuthTab(tab) {
             document.querySelectorAll('.tab-switch button').forEach(btn => btn.classList.remove('active'));
@@ -745,7 +929,6 @@
                 return;
             }
 
-            // Crear perfil de usuario
             const { error: profileError } = await supabase.from('user_profiles').insert([{
                 email: email,
                 display_name: displayName,
@@ -760,7 +943,6 @@
             alert('¡Cuenta creada! Ya puedes iniciar sesión 💕');
             switchAuthTab('login');
             
-            // Limpiar campos
             document.getElementById('registerEmail').value = '';
             document.getElementById('registerPassword').value = '';
             document.getElementById('registerDisplayName').value = '';
@@ -790,7 +972,6 @@
             currentUser = data.user.id;
             currentUserEmail = email;
             
-            // Obtener perfil
             const { data: profile, error: profileError } = await supabase
                 .from('user_profiles')
                 .select('*')
@@ -816,7 +997,7 @@
                     .eq('email', partnerEmail)
                     .single();
                 
-               if (partnerProfile) {
+                if (partnerProfile) {
                     document.getElementById('partnerName').textContent = partnerProfile.display_name;
                     document.getElementById('partnerInfo').style.display = 'block';
                 }
@@ -825,6 +1006,7 @@
             }
             
             loadAllData();
+            checkScheduledAudios();
         }
 
         async function connectPartner() {
@@ -864,6 +1046,7 @@
             document.getElementById('partnerSetup').style.display = 'none';
             document.getElementById('partnerInfo').style.display = 'block';
             alert('¡Conectados! 💕');
+            loadAllData();
         }
 
         async function disconnectPartner() {
@@ -1118,6 +1301,291 @@
             document.getElementById('photoModal').classList.remove('active');
         }
 
+        // FUNCIONES DE AUDIOS
+        function selectAudioType(type) {
+            selectedAudioType = type;
+            document.querySelectorAll('.audio-type-card').forEach(card => card.classList.remove('selected'));
+            event.target.closest('.audio-type-card').classList.add('selected');
+            
+            document.getElementById('audioUploadForm').style.display = 'block';
+            
+            if (type === 'scheduled') {
+                document.getElementById('scheduleDate').style.display = 'block';
+            } else {
+                document.getElementById('scheduleDate').style.display = 'none';
+            }
+        }
+
+        async function uploadAudio() {
+            if (!partnerEmail) {
+                alert('Primero conecta con tu pareja');
+                return;
+            }
+
+            if (!selectedAudioType) {
+                alert('Selecciona un tipo de audio primero');
+                return;
+            }
+
+            const input = document.getElementById('audioInput');
+            const title = document.getElementById('audioTitle').value.trim();
+            
+            if (!input.files.length || !title) {
+                alert('Selecciona un archivo y escribe un título');
+                return;
+            }
+
+            const file = input.files[0];
+            const reader = new FileReader();
+            
+            reader.onloadend = async () => {
+                if (selectedAudioType === 'scheduled') {
+                    const scheduleDate = document.getElementById('scheduleDate').value;
+                    if (!scheduleDate) {
+                        alert('Selecciona una fecha de desbloqueo');
+                        return;
+                    }
+
+                    await supabase.from('scheduled_audios').insert({
+                        user_email: currentUserEmail,
+                        partner_email: partnerEmail,
+                        data: reader.result,
+                        title: title,
+                        author: currentDisplayName,
+                        unlock_date: new Date(scheduleDate).toISOString()
+                    });
+                } else {
+                    await supabase.from('audios').insert({
+                        user_email: currentUserEmail,
+                        partner_email: partnerEmail,
+                        data: reader.result,
+                        title: title,
+                        audio_type: selectedAudioType,
+                        author: currentDisplayName
+                    });
+                }
+
+                input.value = '';
+                document.getElementById('audioTitle').value = '';
+                document.getElementById('scheduleDate').value = '';
+                document.getElementById('audioUploadForm').style.display = 'none';
+                selectedAudioType = null;
+                document.querySelectorAll('.audio-type-card').forEach(card => card.classList.remove('selected'));
+                
+                alert('¡Audio subido! 🎵');
+                displayAudios();
+            };
+            
+            reader.readAsDataURL(file);
+        }
+
+        async function displayAudios() {
+            if (!partnerEmail) return;
+
+            const { data: normalAudios } = await supabase
+                .from('audios')
+                .select('*')
+                .or(`user_email.eq.${currentUserEmail},partner_email.eq.${currentUserEmail}`)
+                .order('created_at', { ascending: false });
+
+            const { data: scheduledAudios } = await supabase
+                .from('scheduled_audios')
+                .select('*')
+                .or(`user_email.eq.${currentUserEmail},partner_email.eq.${currentUserEmail}`)
+                .order('created_at', { ascending: false });
+
+            const list = document.getElementById('audiosList');
+            list.innerHTML = '';
+
+            const allAudios = [...(normalAudios || []), ...(scheduledAudios || []).map(a => ({...a, is_scheduled: true}))];
+
+            if (allAudios.length === 0) {
+                list.innerHTML = '<p style="opacity: 0.7; text-align: center;">No hay audios aún 🎵</p>';
+                return;
+            }
+
+            allAudios.forEach(audio => {
+                const div = document.createElement('div');
+                div.className = 'audio-card';
+
+                if (audio.is_scheduled) {
+                    const unlockDate = new Date(audio.unlock_date);
+                    const now = new Date();
+                    const isLocked = unlockDate > now;
+
+                    div.classList.add(isLocked ? 'locked' : '');
+                    
+                    div.innerHTML = `
+                        <h4>🔒 ${audio.title}</h4>
+                        <p style="opacity: 0.8; margin: 5px 0;">Por: ${audio.author}</p>
+                        <p style="color: #f5576c; margin: 5px 0;">
+                            ${isLocked ? '🔒 Bloqueado hasta: ' + unlockDate.toLocaleString('es') : '✅ Desbloqueado'}
+                        </p>
+                        ${!isLocked ? `<audio controls src="${audio.data}"></audio>` : ''}
+                        ${audio.author === currentDisplayName && !isLocked ? 
+                            `<button class="delete-btn" onclick="deleteScheduledAudio(${audio.id})">🗑️ Eliminar</button>` : ''}
+                    `;
+                } else {
+                    const typeLabel = audio.audio_type === 'one_time' ? '⏱️ Una vez' : '🎵 Normal';
+                    
+                    div.innerHTML = `
+                        <h4>${audio.title} <span style="font-size: 0.85em; opacity: 0.7;">(${typeLabel})</span></h4>
+                        <p style="opacity: 0.8; margin: 5px 0;">Por: ${audio.author}</p>
+                        <audio controls src="${audio.data}" ${audio.audio_type === 'one_time' ? 'onended="deleteAudioAfterPlay(' + audio.id + ')"' : ''}></audio>
+                        ${audio.author === currentDisplayName ? `
+                            <div style="margin-top: 10px;">
+                                <button class="edit-btn" onclick="editAudioTitle(${audio.id}, '${audio.title}')">✏️ Editar</button>
+                                <button class="delete-btn" onclick="deleteAudio(${audio.id})">🗑️ Eliminar</button>
+                            </div>
+                        ` : ''}
+                    `;
+                }
+
+                list.appendChild(div);
+            });
+        }
+
+        async function editAudioTitle(id, currentTitle) {
+            const newTitle = prompt('Nuevo título:', currentTitle);
+            if (!newTitle || newTitle === currentTitle) return;
+
+            await supabase.from('audios').update({ title: newTitle }).eq('id', id);
+            displayAudios();
+        }
+
+        async function deleteAudio(id) {
+            if (confirm('¿Eliminar este audio?')) {
+                await supabase.from('audios').delete().eq('id', id);
+                displayAudios();
+            }
+        }
+
+        async function deleteScheduledAudio(id) {
+            if (confirm('¿Eliminar este audio agendado?')) {
+                await supabase.from('scheduled_audios').delete().eq('id', id);
+                displayAudios();
+            }
+        }
+
+        async function deleteAudioAfterPlay(id) {
+            await supabase.from('audios').delete().eq('id', id);
+            alert('Este audio se reprodujo una vez y se ha eliminado automáticamente');
+            displayAudios();
+        }
+
+        // FUNCIONES DE MINIJUEGOS
+        async function loadMinigames() {
+            if (!partnerEmail) return;
+
+            const { data } = await supabase
+                .from('minigames')
+                .select('*')
+                .or(`user_email.eq.${currentUserEmail},partner_email.eq.${currentUserEmail}`)
+                .order('created_at', { ascending: false });
+
+            minigameCount = data ? data.length : 0;
+            document.getElementById('minigameCount').textContent = `${minigameCount}/3`;
+
+            const grid = document.getElementById('minigameGrid');
+            grid.innerHTML = '';
+
+            if (minigameCount < 3) {
+                const addCard = document.createElement('div');
+                addCard.className = 'minigame-card';
+                addCard.onclick = () => uploadMinigame();
+                addCard.innerHTML = `
+                    <div style="font-size: 3em;">➕</div>
+                    <p style="margin-top: 10px;">Agregar juego HTML</p>
+                `;
+                grid.appendChild(addCard);
+            }
+
+            if (data && data.length > 0) {
+                data.forEach(game => {
+                    const card = document.createElement('div');
+                    card.className = 'minigame-card filled';
+                    card.innerHTML = `
+                        <div style="font-size: 3em;">🎮</div>
+                        <h4 style="margin: 10px 0;">${game.game_title}</h4>
+                        <p style="opacity: 0.8; font-size: 0.85em;">Por: ${game.created_by}</p>
+                        <div style="margin-top: 15px;">
+                            <button onclick="playMinigame(${game.id}, '${game.game_title}')">▶️ Jugar</button>
+                            ${game.created_by === currentDisplayName ? 
+                                `<button class="delete-btn" onclick="deleteMinigame(${game.id})">🗑️</button>` : ''}
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+        }
+
+        function uploadMinigame() {
+            if (minigameCount >= 3) {
+                alert('Ya tienes 3 mini juegos. Elimina uno para agregar otro.');
+                return;
+            }
+
+            if (!partnerEmail) {
+                alert('Primero conecta con tu pareja');
+                return;
+            }
+
+            document.getElementById('minigameInput').click();
+        }
+
+        function handleMinigameFile(file) {
+            if (!file) return;
+
+            const title = prompt('Título del mini juego:', file.name.replace('.html', ''));
+            if (!title) return;
+
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                await supabase.from('minigames').insert({
+                    user_email: currentUserEmail,
+                    partner_email: partnerEmail,
+                    game_title: title,
+                    game_html: e.target.result,
+                    created_by: currentDisplayName
+                });
+
+                alert('¡Mini juego agregado! 🎮');
+                loadMinigames();
+            };
+            reader.readAsText(file);
+        }
+
+        async function playMinigame(id, title) {
+            const { data } = await supabase
+                .from('minigames')
+                .select('game_html')
+                .eq('id', id)
+                .single();
+
+            if (data) {
+                const player = document.getElementById('minigamePlayer');
+                const frame = document.getElementById('minigameFrame');
+                
+                frame.srcdoc = data.game_html;
+                player.style.display = 'block';
+                
+                document.querySelector('#minigames h2').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function closeMinigamePlayer() {
+            document.getElementById('minigamePlayer').style.display = 'none';
+            document.getElementById('minigameFrame').srcdoc = '';
+        }
+
+        async function deleteMinigame(id) {
+            if (confirm('¿Eliminar este mini juego?')) {
+                await supabase.from('minigames').delete().eq('id', id);
+                loadMinigames();
+            }
+        }
+
+        // FUNCIONES DE CALENDARIO
         function renderCalendar() {
             const year = currentDate.getFullYear();
             const month = currentDate.getMonth();
@@ -1260,6 +1728,7 @@
             displayEvents();
         }
 
+        // FUNCIONES DE DIARIO
         async function addDiaryEntry() {
             if (!partnerEmail) {
                 alert('Primero conecta con tu pareja');
@@ -1321,6 +1790,7 @@
             displayDiaryEntries();
         }
 
+        // NAVEGACIÓN ENTRE TABS
         function showTab(tabName) {
             document.querySelectorAll('.content-section').forEach(section => {
                 section.classList.remove('active');
@@ -1333,6 +1803,8 @@
             
             if (tabName === 'magic') displaySentMessages();
             if (tabName === 'photos') displayPhotos();
+            if (tabName === 'audios') displayAudios();
+            if (tabName === 'minigames') loadMinigames();
             if (tabName === 'calendar') { renderCalendar(); displayEvents(); }
             if (tabName === 'diary') displayDiaryEntries();
         }
@@ -1341,9 +1813,12 @@
             document.body.classList.toggle('night-mode');
         }
 
+        // CARGAR TODOS LOS DATOS
         async function loadAllData() {
             displaySentMessages();
             displayPhotos();
+            displayAudios();
+            loadMinigames();
             renderCalendar();
             displayEvents();
             displayDiaryEntries();
